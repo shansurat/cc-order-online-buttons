@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claudie's Chicken - Button Suggestions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Using FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            /* 🎨 YOUR BRAND PALETTE */
+            --brand-green: #016853;
+            --brand-orange: #FA8D20;
+            --brand-red: #AE162B;
+
+            --text-light: #ffffff;
+            --text-dark: #016853;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+            font-family: var(--font-family);
+            padding: 40px;
+        }
+
+        h1 {
+            color: var(--brand-green);
+            margin-bottom: 5px;
+            font-weight: 800;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        p.subtitle {
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            /* Row gap 30px, Column gap 60px */
+            gap: 30px 60px;
+            width: 100%;
+            max-width: 1200px;
+            justify-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.2s;
+            position: relative;
+            min-height: 200px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .label {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- SHARED BUTTON BASE --- */
+        .btn {
+            font-family: var(--font-family);
+            font-weight: 600;
+            font-size: 16px;
+            padding: 14px 32px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- ORIGINAL VARIANTS --- */
+
+        .btn-classic {
+            background-color: var(--brand-green);
+            color: var(--text-light);
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(1, 104, 83, 0.3);
+        }
+
+        .btn-classic:hover {
+            background-color: var(--brand-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(250, 141, 32, 0.4);
+        }
+
+        .btn-pop {
+            background-color: var(--brand-orange);
+            color: var(--text-light);
+            border-radius: 8px;
+            box-shadow: 0 6px 0 #d67515;
+            transition: all 0.1s;
+        }
+
+        .btn-pop:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #d67515;
+            background-color: #ff9b36;
+        }
+
+        .btn-pop:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #d67515;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--brand-green);
+            border: 2px solid var(--brand-green);
+            border-radius: 50px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--brand-green);
+            color: var(--text-light);
+            box-shadow: 0 4px 12px rgba(1, 104, 83, 0.2);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--brand-green), #028a6e);
+            color: var(--text-light);
+            border-radius: 12px;
+            box-shadow: 0 10px 20px -5px rgba(1, 104, 83, 0.4);
+        }
+
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px -5px rgba(1, 104, 83, 0.5);
+        }
+
+        .btn-urgent {
+            background-color: var(--brand-red);
+            color: var(--text-light);
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .btn-urgent:hover {
+            background-color: #921022;
+            box-shadow: 0 0 15px rgba(174, 22, 43, 0.5);
+        }
+
+        .btn-icon {
+            background-color: var(--brand-green);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px 0px 50px 0px;
+        }
+
+        .btn-icon i {
+            background: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        .btn-icon:hover {
+            background-color: var(--brand-orange);
+            border-radius: 0px 50px 0px 50px;
+        }
+
+        .btn-soft {
+            background-color: #f0f0f5;
+            color: var(--brand-green);
+            border-radius: 16px;
+            box-shadow: 8px 8px 16px #d1d1d6, -8px -8px 16px #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-soft:hover {
+            color: var(--brand-orange);
+            transform: translateY(1px);
+        }
+
+        .btn-minimal {
+            background: none;
+            color: var(--brand-green);
+            padding: 10px 5px;
+            border-radius: 0;
+            font-weight: 700;
+        }
+
+        .btn-minimal::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: 0px;
+            left: 0;
+            background-color: var(--brand-orange);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-minimal:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* --- NEW VARIANTS (Claudie's Special) --- */
+
+        /* Variant 9: The Ribbon Banner (REVERTED TO OLD) */
+        .btn-ribbon {
+            background: var(--brand-orange);
+            color: #fff;
+            padding: 15px 45px;
+            position: relative;
+            border-radius: 2px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-ribbon::before,
+        .btn-ribbon::after {
+            content: '';
+            position: absolute;
+            height: 100%;
+            width: 20px;
+            background: #d67515;
+            top: 5px;
+            z-index: -1;
+        }
+
+        .btn-ribbon::before {
+            left: -10px;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 25% 50%);
+        }
+
+        .btn-ribbon::after {
+            right: -10px;
+            clip-path: polygon(0 0, 100% 0, 75% 50%, 100% 100%, 0 100%);
+        }
+
+        .btn-ribbon:hover {
+            background: #e57d18;
+            top: -2px;
+            /* Slight lift interaction */
+            transform: translateY(-2px);
+        }
+
+        /* Variant 10: The Floating Pill */
+        .btn-floating {
+            background-color: var(--brand-green);
+            color: white;
+            padding: 12px 12px 12px 25px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 220px;
+            /* Slightly wider for longer text */
+            box-shadow: 0 8px 20px rgba(1, 104, 83, 0.25);
+        }
+
+        .btn-floating .circle-arrow {
+            background: var(--brand-orange);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            transition: transform 0.3s;
+        }
+
+        .btn-floating:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(1, 104, 83, 0.35);
+        }
+
+        .btn-floating:hover .circle-arrow {
+            transform: rotate(-45deg);
+        }
+
+        /* Variant 11: Menu Item Card */
+        .btn-menu {
+            background: white;
+            color: var(--brand-green);
+            border: 2px solid #eee;
+            border-radius: 12px;
+            padding: 12px 20px;
+            text-transform: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            width: 200px;
+        }
+
+        .btn-menu span.main-text {
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .btn-menu span.price {
+            color: var(--brand-orange);
+            font-weight: 800;
+            font-size: 1.1em;
+            margin-top: 2px;
+        }
+
+        .btn-menu:hover {
+            border-color: var(--brand-green);
+            background: #fdfdfd;
+        }
+
+        /* Variant 12: Hot Stamp */
+        .btn-stamp {
+            background: transparent;
+            color: var(--brand-red);
+            border: 3px dashed var(--brand-red);
+            padding: 12px 30px;
+            font-weight: 800;
+            transform: rotate(-3deg);
+            font-family: 'Courier New', monospace;
+            /* Stamped look */
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn-stamp:hover {
+            transform: rotate(0deg) scale(1.1);
+            background: var(--brand-red);
+            color: white;
+            border-style: solid;
+        }
+
+        /* --- NEW VARIANTS (Chicken Inspired) --- */
+
+        /* Variant 13: Spicy Hot */
+        .btn-spicy {
+            background: linear-gradient(45deg, var(--brand-red), #d93d2b);
+            color: white;
+            border-radius: 30px;
+            border-bottom: 4px solid #8a0c1a;
+            position: relative;
+            overflow: hidden;
+            padding-right: 32px;
+        }
+
+        .btn-spicy::after {
+            content: '🔥';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            transition: right 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-spicy:hover {
+            padding-right: 45px;
+            padding-left: 19px;
+        }
+
+        .btn-spicy:hover::after {
+            right: 15px;
+        }
+
+        /* Variant 14: The Wing (Clip Path) */
+        .btn-wing {
+            background: var(--brand-orange);
+            color: white;
+            clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+            padding: 15px 40px 15px 30px;
+            border-radius: 4px;
+        }
+
+        .btn-wing:hover {
+            background: var(--brand-green);
+            clip-path: polygon(0% 0%, 95% 0%, 100% 50%, 95% 100%, 0% 100%);
+            padding-right: 35px;
+        }
+
+        /* Variant 15: Crispy/Crunchy (Dashed Border) */
+        .btn-crispy {
+            background: #fff;
+            color: var(--brand-orange);
+            border: 2px dashed var(--brand-orange);
+            border-radius: 12px;
+            font-weight: 800;
+        }
+
+        .btn-crispy:hover {
+            background: var(--brand-orange);
+            color: white;
+            border-style: solid;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(2deg);
+            }
+
+            50% {
+                transform: rotate(-2deg);
+            }
+
+            75% {
+                transform: rotate(1deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        /* Variant 16: The Bucket (Stripes) */
+        .btn-bucket {
+            background: repeating-linear-gradient(45deg,
+                    var(--brand-red),
+                    var(--brand-red) 10px,
+                    #c41a30 10px,
+                    #c41a30 20px);
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--brand-red);
+            border-radius: 8px 8px 15px 15px;
+        }
+
+        .btn-bucket:hover {
+            /* REMOVED solid background to prevent white flash glitch */
+            box-shadow: 0 5px 15px rgba(174, 22, 43, 0.4);
+            transform: translateY(-2px);
+            /* Brighten slightly to show interaction instead of replacing stripes */
+            filter: brightness(1.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Claudie's Chicken</h1>
+    <p class="subtitle">Button Suggestions for myclaudies.com</p>
+
+    <div class="grid-container">
+        <!-- Style 1 -->
+        <div class="card">
+            <button class="btn btn-classic">ORDER ONLINE</button>
+            <div class="label">Classic Brand Pill</div>
+        </div>
+
+        <!-- Style 2 -->
+        <div class="card">
+            <button class="btn btn-pop">ORDER ONLINE</button>
+            <div class="label">Action Orange (3D Click)</div>
+        </div>
+
+        <!-- Style 3 -->
+        <div class="card">
+            <button class="btn btn-outline">ORDER ONLINE</button>
+            <div class="label">Elegant Outline</div>
+        </div>
+
+        <!-- Style 4 -->
+        <div class="card">
+            <button class="btn btn-gradient">
+                ORDER ONLINE <i class="fas fa-arrow-right"></i>
+            </button>
+            <div class="label">Modern Gradient Fill</div>
+        </div>
+
+        <!-- Style 5 -->
+        <div class="card">
+            <button class="btn btn-urgent">ORDER ONLINE</button>
+            <div class="label">High Urgency Red</div>
+        </div>
+
+        <!-- Style 6 -->
+        <div class="card">
+            <button class="btn btn-icon">
+                <i class="fas fa-drumstick-bite"></i> ORDER ONLINE
+            </button>
+            <div class="label">Leaf Shape + Icon</div>
+        </div>
+
+        <!-- Style 7 -->
+        <div class="card">
+            <button class="btn btn-soft">ORDER ONLINE</button>
+            <div class="label">Soft Neumorphic</div>
+        </div>
+
+        <!-- Style 8 -->
+        <div class="card">
+            <button class="btn btn-minimal">
+                ORDER ONLINE
+            </button>
+            <div class="label">Animated Underline</div>
+        </div>
+
+        <!-- Style 9 -->
+        <div class="card">
+            <button class="btn btn-ribbon">
+                ORDER ONLINE
+            </button>
+            <div class="label">The "Award Winner" Ribbon</div>
+        </div>
+
+        <!-- Style 10 -->
+        <div class="card">
+            <button class="btn btn-floating">
+                <span>ORDER ONLINE</span>
+                <div class="circle-arrow"><i class="fas fa-arrow-right"></i></div>
+            </button>
+            <div class="label">Mobile Floating Pill</div>
+        </div>
+
+        <!-- Style 11 -->
+        <div class="card">
+            <button class="btn btn-menu">
+                <span class="main-text">ORDER ONLINE</span>
+                <span class="price"><i class="fas fa-shopping-bag"></i></span>
+            </button>
+            <div class="label">Menu Card Style</div>
+        </div>
+
+        <!-- Style 12 -->
+        <div class="card">
+            <button class="btn btn-stamp">
+                ORDER ONLINE
+            </button>
+            <div class="label">"Hot & Fresh" Stamp</div>
+        </div>
+
+        <!-- NEW: Style 13 -->
+        <div class="card">
+            <button class="btn btn-spicy">
+                ORDER ONLINE
+            </button>
+            <div class="label">"Spicy Hot" Reveal</div>
+        </div>
+
+        <!-- NEW: Style 14 -->
+        <div class="card">
+            <button class="btn btn-wing">
+                ORDER ONLINE
+            </button>
+            <div class="label">"Wing Tip" Arrow</div>
+        </div>
+
+        <!-- NEW: Style 15 -->
+        <div class="card">
+            <button class="btn btn-crispy">
+                ORDER ONLINE
+            </button>
+            <div class="label">"Extra Crispy" Border</div>
+        </div>
+
+        <!-- NEW: Style 16 -->
+        <div class="card">
+            <button class="btn btn-bucket">
+                ORDER ONLINE
+            </button>
+            <div class="label">The Bucket Deal</div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
